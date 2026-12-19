@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Service - MediRemind | BLOVA TECH</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="logo">
+    <img src="{{ url_for('static', filename='blova_logo.png.jpeg') }}" class="brand-logo" alt="BLOVA TECH Logo">
+    BLOVA <span>TECH</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/my-medicines">My Medicines</a>
+    <a href="/add-medicine">Add Medicine</a>
+    <a href="/customer-service" class="active">Customer Service</a>
+  </div>
+</nav>
+
+<section>
+  <h2>Customer Service</h2>
+  <p class="sub">We are here to help you use MediRemind with confidence.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Contact Us</h3>
+      <p>Founder: Somto Kingdavid<br>Email: somtokingdavid4@gmail.com<br>Phone: 09065932818</p>
+    </div>
+    <div class="card">
+      <h3>Common Questions</h3>
+      <p>To add a medicine, go to Add Medicine, complete the form, and save. To snooze a reminder, select Snooze 10m on the reminder card.</p>
+    </div>
+    <div class="card">
+      <h3>Support Hours</h3>
+      <p>Available every day. We respond as soon as possible to help you remain on schedule.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>MEDIREMIND</strong> - A BLOVA TECH Product</p>
+  <p>Built by Somto Kingdavid | somtokingdavid4@gmail.com | 09065932818</p>
+  <p>© 2026 BLOVA TECH - All Rights Reserved</p>
+  <a href="/">Back To Portfolio</a>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
