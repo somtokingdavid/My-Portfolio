@@ -1,31 +1,50 @@
-// Typing + Deleting Effect - About Page Only
-const typingElement = document.getElementById("typing-text");
-if (typingElement) {
-  const texts = ["Somto Kingdavid", "A Web Developer", "BLOVA TECH FOUNDER"];
-  let textIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  function typeEffect() {
-    const currentText = texts[textIndex];
-    if (isDeleting) { charIndex--; } else { charIndex++; }
-    typingElement.textContent = currentText.substring(0, charIndex);
-    let speed = isDeleting ? 50 : 100;
-    if (!isDeleting && charIndex === currentText.length) {
-      speed = 1500; isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      textIndex = (textIndex + 1) % texts.length;
-      speed = 500;
-    }
-    setTimeout(typeEffect, speed);
-  }
-  typeEffect();
-}
+const texts = [
+    "I am Somto Kingdavid... Founder And CEO of BLOSSOM DEFENSE TECH",
+    "Welcome to BLOSSOM DEFENSE TECH",
+    "A PLACE WHERE WE RESTORE BALANCE TO OUR NATION"
+];
 
-// Skill Bar Fill On Load
-window.addEventListener("load", () => {
-  document.querySelectorAll(".fill").forEach(bar => {
-    const w = bar.getAttribute("data-width");
-    setTimeout(() => { bar.style.width = w + "%"; }, 300);
-  });
-});
+const typingElement = document.getElementById("type");
+
+if (typingElement) {
+    let textIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    function typingEffect() {
+        const currentText = texts[textIndex];
+
+        if (!deleting) {
+            characterIndex++;
+
+            typingElement.textContent =
+                currentText.substring(0, characterIndex);
+
+            if (characterIndex === currentText.length) {
+                deleting = true;
+                setTimeout(typingEffect, 1800);
+                return;
+            }
+
+            setTimeout(typingEffect, 70);
+
+        } else {
+            characterIndex--;
+
+            typingElement.textContent =
+                currentText.substring(0, characterIndex);
+
+            if (characterIndex === 0) {
+                deleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+
+                setTimeout(typingEffect, 500);
+                return;
+            }
+
+            setTimeout(typingEffect, 35);
+        }
+    }
+
+    typingEffect();
+}
